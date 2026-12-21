@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner_1280x320.png" alt="유희왕 — iM Digital Banker Academy 팀 프로젝트" width="100%">
+  <img src="./assets/banner_v3_2x.png" alt="유희왕 — iM Digital Banker Academy 팀 프로젝트" width="100%">
 </p>
 
 # 유희왕 · YuGiOh-iM
