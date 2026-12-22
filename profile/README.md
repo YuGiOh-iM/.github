@@ -58,6 +58,6 @@ flowchart LR
 
 ## 협업 규칙
 
-- `main`에는 PR로만 병합하고, 팀원 1명이 승인해야 합니다.
+- `main`에는 PR로만 병합합니다.
 - PR 제목은 `feat:` · `fix:` · `docs:` 같은 말머리로 시작합니다. 자세한 규칙은 [컨벤션](https://github.com/YuGiOh-iM/.github/blob/main/CONTRIBUTING.md)에 있습니다.
 - 원본 데이터, 집계 파일, `.env`는 커밋하지 않습니다.
