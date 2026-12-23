@@ -25,8 +25,8 @@
 
 <table>
   <tr>
-    <td align="center" width="33%"><b>9개 시</b><br>광명 · 수원 · 시흥 · 안산 · 안양 · 용인 · 포천 · 하남 · 화성</td>
-    <td align="center" width="33%"><b>3년 10개월</b><br>2022.01.01 –<br>2025.10.31</td>
+    <td align="center" width="33%"><b>10개 시</b><br>광명 · 부천 · 수원 · 시흥 · 안산 · 안양 · 용인 · 포천 · 하남 · 화성</td>
+    <td align="center" width="33%"><b>3년 10개월</b><br>2022.01.01 –<br>2025.10.31<br><sub>부천은 2024.12.31까지</sub></td>
     <td align="center" width="33%"><b>목표 20건 이상</b><br>개최 기간 10일 이하 축제</td>
   </tr>
 </table>
