@@ -2,29 +2,78 @@
   <img src="./assets/banner_v4_2x.png" alt="유희왕 — iM Digital Banker Academy 팀 프로젝트" width="100%">
 </p>
 
-# 축제가 없었다면?
+<h1 align="center">축제가 없었다면?</h1>
 
-**경기도 지역축제의 카드 매출 순증을 추정해 예산과 기획 결정을 돕는 서비스**
+<p align="center">
+  <b>경기도 지역축제의 카드 매출 순증을 추정해 예산과 기획 결정을 돕는 서비스</b><br>
+  iM Digital Banker Academy의 5인 팀 유희왕(YuGiOh-iM)이 만듭니다.
+</p>
+
+<p align="center">
+  <a href="https://yugiohfe.vercel.app"><img src="./assets/btn_service.svg" alt="서비스 열기" height="40"></a>
+  &nbsp;
+  <a href="https://yugiohbe.vercel.app/docs"><img src="./assets/btn_api.svg" alt="API 문서" height="40"></a>
+  &nbsp;
+  <a href="https://github.com/YuGiOh-iM/.github/blob/main/CONTRIBUTING.md"><img src="./assets/btn_convention.svg" alt="컨벤션" height="40"></a>
+</p>
+
+<p align="center">
+  <img src="./assets/concept.svg" alt="개념도. 축제 기간의 실제 카드 매출과, 축제가 없었다면 나왔을 매출의 차이가 순증액이다" width="100%">
+</p>
 
 축제 기간의 실제 카드 매출을 "축제가 없었다면 나왔을 매출"과 비교해, 축제가 지역에 더한 매출을 추정합니다.
-iM Digital Banker Academy의 5인 팀 유희왕(YuGiOh-iM)이 만듭니다.
 
-| 항목 | 내용 |
-|---|---|
-| 기간 | 2026.12.21 – 2027.01.04 |
-| 사용자 | 시 예산 담당자 · 시의원, 축제 기획자 |
-| 분석 범위 | 광명 · 수원 · 시흥 · 안산 · 안양 · 용인 · 포천 · 하남 · 화성 9개 시, 2022.01.01 – 2025.10.31 |
-| 분석 대상 | 개최 기간 10일 이하 축제, 목표 20건 이상 |
-| 진행 상태 | 예시 데이터로 화면과 API 배포, 실제 분석 결과 연결 전 (2026.12.22 기준) |
-| 서비스 | https://yugiohfe.vercel.app |
-| API 문서 | https://yugiohbe.vercel.app/docs |
+<table>
+  <tr>
+    <td align="center" width="33%"><b>9개 시</b><br>광명 · 수원 · 시흥 · 안산 · 안양 · 용인 · 포천 · 하남 · 화성</td>
+    <td align="center" width="33%"><b>3년 10개월</b><br>2022.01.01 –<br>2025.10.31</td>
+    <td align="center" width="33%"><b>목표 20건 이상</b><br>개최 기간 10일 이하 축제</td>
+  </tr>
+</table>
+
+**누가 쓰나** 시 예산 담당자 · 시의원, 축제 기획자
+
+> [!NOTE]
+> **진행 상태 (2026.12.22 기준)** 예시 데이터로 화면과 API 배포, 실제 분석 결과 연결 전
 
 ## 왜 만드나
 
-축제 효과는 흔히 축제 전과 후의 매출을 비교해 발표합니다. 이 방법은 주말, 연휴, 계절 때문에 늘어난 매출까지 축제 효과로 셉니다.
-우리는 이 부풀림이 몇 %p인지 보여 주고, 여러 축제를 같은 기준으로 비교합니다.
+<table>
+  <tr>
+    <th width="50%">흔한 발표 방식</th>
+    <th width="50%">우리 방식</th>
+  </tr>
+  <tr>
+    <td valign="top">축제 전과 후의 매출을 비교합니다. 주말, 연휴, 계절 때문에 늘어난 매출까지 축제 효과로 셉니다.</td>
+    <td valign="top">이 부풀림이 몇 %p인지 보여 주고, 여러 축제를 같은 기준으로 비교합니다.</td>
+  </tr>
+</table>
 
 ## 어떻게 계산하나
+
+<table>
+  <tr>
+    <th width="100" nowrap>1. 예측</th>
+    <td>축제가 열린 동의 축제 전 매출과, 같은 날 다른 시의 축제 없는 동 매출로 평소 매출을 예측합니다.</td>
+  </tr>
+  <tr>
+    <th width="100" nowrap>2. 비교</th>
+    <td>실제 매출에서 예측 매출을 빼 순증액과 순증률을 구합니다.</td>
+  </tr>
+  <tr>
+    <th width="100" nowrap>3. 검증</th>
+    <td>축제가 없던 날을 가짜 축제일로 삼아 같은 계산을 반복하고, 우연히 생길 수 있는 차이의 범위를 확인합니다.</td>
+  </tr>
+  <tr>
+    <th width="100" nowrap>4. 판정</th>
+    <td>기준을 통과한 축제만 순위에 넣고, 나머지는 <code>효과 불분명</code>이나 <code>검증 부족</code>으로 표시합니다.</td>
+  </tr>
+</table>
+
+예측 모델은 Ridge · LightGBM · 소형 MLP · TFT를 같은 조건에서 비교해 고릅니다.
+
+<details>
+<summary><b>데이터 흐름 보기</b></summary>
 
 ```mermaid
 flowchart LR
@@ -37,29 +86,43 @@ flowchart LR
     G --> H[지도 · 목록 · 상세 화면]
 ```
 
-1. 축제가 열린 동의 축제 전 매출과, 같은 날 다른 시의 축제 없는 동 매출로 평소 매출을 예측합니다.
-2. 실제 매출에서 예측 매출을 빼 순증액과 순증률을 구합니다.
-3. 축제가 없던 날을 가짜 축제일로 삼아 같은 계산을 반복하고, 우연히 생길 수 있는 차이의 범위를 확인합니다.
-4. 기준을 통과한 축제만 순위에 넣고, 나머지는 `효과 불분명`이나 `검증 부족`으로 표시합니다.
-
-예측 모델은 Ridge · LightGBM · 소형 MLP · TFT를 같은 조건에서 비교해 고릅니다.
+</details>
 
 ## 저장소
 
-| 저장소 | 역할 |
-|---|---|
-| [YuGiOhAI](https://github.com/YuGiOh-iM/YuGiOhAI) | 데이터 집계 · 매출 예측 · 검증 · 결과 JSON |
-| [YuGiOhBE](https://github.com/YuGiOh-iM/YuGiOhBE) | 결과 저장, 목록 · 상세 · 지도 API |
-| [YuGiOhFE](https://github.com/YuGiOh-iM/YuGiOhFE) | 부풀림 요약, 지도 · 목록 · 상세 화면 |
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhAI">YuGiOhAI</a></b><br>데이터 집계 · 매출 예측 · 검증 · 결과 JSON</td>
+    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhBE">YuGiOhBE</a></b><br>결과 저장, 목록 · 상세 · 지도 API</td>
+    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhFE">YuGiOhFE</a></b><br>부풀림 요약, 지도 · 목록 · 상세 화면</td>
+  </tr>
+</table>
 
-## 결과를 읽을 때
+## 팀원
 
-- 결과는 "지역 내 카드 매출 순증 추정"이며, 효과를 증명하는 값이 아닙니다.
-- 방문객이 어디서 왔는지는 알 수 없습니다.
-- 현금 매출, 지역 이미지, 주민 만족은 포함하지 않습니다.
+<table>
+  <tr>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/Egoist-Yun"><img src="https://github.com/Egoist-Yun.png?size=160" alt="윤동재 프로필 사진" width="80"><br><b>윤동재</b><br><sub>@Egoist-Yun</sub></a></td>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/FAITRUEE"><img src="https://github.com/FAITRUEE.png?size=160" alt="이성진 프로필 사진" width="80"><br><b>이성진</b><br><sub>@FAITRUEE</sub></a></td>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/whtjddnjs0324-afk"><img src="https://github.com/whtjddnjs0324-afk.png?size=160" alt="조성원 프로필 사진" width="80"><br><b>조성원</b><br><sub>@whtjddnjs0324-afk</sub></a></td>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/hkyuhyun"><img src="https://github.com/hkyuhyun.png?size=160" alt="황규현 프로필 사진" width="80"><br><b>황규현</b><br><sub>@hkyuhyun</sub></a></td>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/hwangjj3510"><img src="https://github.com/hwangjj3510.png?size=160" alt="황재준 프로필 사진" width="80"><br><b>황재준</b><br><sub>@hwangjj3510</sub></a></td>
+  </tr>
+</table>
 
-## 협업 규칙
+> [!IMPORTANT]
+> **결과를 읽을 때**
+> - 결과는 "지역 내 카드 매출 순증 추정"이며, 효과를 증명하는 값이 아닙니다.
+> - 방문객이 어디서 왔는지는 알 수 없습니다.
+> - 현금 매출, 지역 이미지, 주민 만족은 포함하지 않습니다.
+
+<details>
+<summary><b>협업 규칙 보기</b></summary>
 
 - `main`에는 PR로만 병합합니다.
 - PR 제목은 `feat:` · `fix:` · `docs:` 같은 말머리로 시작합니다. 자세한 규칙은 [컨벤션](https://github.com/YuGiOh-iM/.github/blob/main/CONTRIBUTING.md)에 있습니다.
 - 원본 데이터, 집계 파일, `.env`는 커밋하지 않습니다.
+
+</details>
+
+<p align="center"><sub>프로젝트 기간 2026.12.21 – 2027.01.04</sub></p>
