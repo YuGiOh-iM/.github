@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner_v4_2x.png" alt="유희왕 — iM Digital Banker Academy 팀 프로젝트" width="100%">
+  <img src="./assets/banner_v5_2x.png" alt="유희왕 — 축제가 없었다면? 카드 매출로 보는 경기도 축제 효과" width="100%">
 </p>
 
 <h1 align="center">축제가 없었다면?</h1>
