@@ -34,7 +34,7 @@
 **누가 쓰나** 시 예산 담당자 · 시의원, 축제 기획자
 
 > [!NOTE]
-> **진행 상태 (2026.12.22 기준)** 예시 데이터로 화면과 API 배포, 실제 분석 결과 연결 전
+> **진행 상태 (2026.12.24 기준)** 축제 96건의 실제 분석 결과를 화면과 API에 연결해 배포
 
 ## 왜 만드나
 
@@ -45,7 +45,7 @@
   </tr>
   <tr>
     <td valign="top">축제 전과 후의 매출을 비교합니다. 주말, 연휴, 계절 때문에 늘어난 매출까지 축제 효과로 셉니다.</td>
-    <td valign="top">이 부풀림이 몇 %p인지 보여 주고, 여러 축제를 같은 기준으로 비교합니다.</td>
+    <td valign="top">전후 비교와 "축제가 없었을 때와 비교"를 나란히 보여 주고, 여러 축제를 같은 기준으로 비교합니다.</td>
   </tr>
 </table>
 
@@ -66,7 +66,7 @@
   </tr>
   <tr>
     <th width="100" nowrap>4. 판정</th>
-    <td>기준을 통과한 축제만 순위에 넣고, 나머지는 <code>효과 불분명</code>이나 <code>검증 부족</code>으로 표시합니다.</td>
+    <td>기준을 통과한 축제만 증가 추정이나 감소 추정으로 적고, 나머지는 효과 불분명이나 자료 부족으로 표시합니다. 효과 크기로 순위를 매기지 않습니다.</td>
   </tr>
 </table>
 
@@ -83,7 +83,7 @@ flowchart LR
     D --> E[가짜 축제일로 검증]
     E --> F[결과 JSON]
     F --> G[API]
-    G --> H[지도 · 목록 · 상세 화면]
+    G --> H[축제 트리 · 예산 검토 · 축제 기획 화면]
 ```
 
 </details>
@@ -94,7 +94,7 @@ flowchart LR
   <tr>
     <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhAI">YuGiOhAI</a></b><br>데이터 집계 · 매출 예측 · 검증 · 결과 JSON</td>
     <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhBE">YuGiOhBE</a></b><br>결과 저장, 목록 · 상세 · 지도 API</td>
-    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhFE">YuGiOhFE</a></b><br>부풀림 요약, 지도 · 목록 · 상세 화면</td>
+    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhFE">YuGiOhFE</a></b><br>축제 트리(3D) · 예산 검토 · 축제 기획 화면</td>
   </tr>
 </table>
 
