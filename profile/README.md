@@ -27,14 +27,28 @@
   <tr>
     <td align="center" width="33%"><b>10개 시</b><br>광명 · 부천 · 수원 · 시흥 · 안산 · 안양 · 용인 · 포천 · 하남 · 화성</td>
     <td align="center" width="33%"><b>3년 10개월</b><br>2022.01.01 –<br>2025.10.31<br><sub>부천은 2024.12.31까지</sub></td>
-    <td align="center" width="33%"><b>목표 20건 이상</b><br>개최 기간 10일 이하 축제</td>
+    <td align="center" width="33%"><b>축제 80건</b><br>개최 기간 10일 이하 축제<br><sub>같은 축제도 해마다 따로 셈</sub></td>
   </tr>
 </table>
 
 **누가 쓰나** 시 예산 담당자 · 시의원, 축제 기획자
 
 > [!NOTE]
-> **진행 상태 (2026.12.24 기준)** 축제 96건의 실제 분석 결과를 화면과 API에 연결해 배포
+> **진행 상태 (2026.12.30 기준)** 분석과 서비스 배포를 마치고 보고서와 발표를 준비하고 있습니다.
+
+## 무엇을 알아냈나
+
+축제 80건 가운데 자료가 충분한 79건을 계산했습니다.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><b>증가 추정 17건</b><br>나머지 62건은 효과 불분명,<br>감소 추정은 없음</td>
+    <td align="center" width="33%"><b>평균 +5.7%</b><br>주말에 짧게 열린 축제 68건<br><sub>90% 구간 +1.7 ~ +10.0%</sub></td>
+    <td align="center" width="33%"><b>7.4%p 차이</b><br>직전 7일과 비교하면<br>효과를 보통 이만큼 크게 봄</td>
+  </tr>
+</table>
+
+효과 불분명은 효과가 없다는 뜻이 아니라, 평소의 매출 변동과 구분되지 않는다는 뜻입니다. 음식업 매출만 보면 27건이 증가 추정입니다.
 
 ## 왜 만드나
 
@@ -54,11 +68,11 @@
 <table>
   <tr>
     <th width="100" nowrap>1. 예측</th>
-    <td>축제가 열린 동의 축제 전 매출과, 같은 날 다른 시의 축제 없는 동 매출로 평소 매출을 예측합니다.</td>
+    <td>축제가 열린 동의 축제 앞뒤 1년 매출과, 같은 날 다른 시의 축제 없는 동 매출로 평소 매출을 예측합니다.</td>
   </tr>
   <tr>
     <th width="100" nowrap>2. 비교</th>
-    <td>실제 매출에서 예측 매출을 빼 순증액과 순증률을 구합니다.</td>
+    <td>실제 매출과 예측 매출의 차이로 순증률을 구합니다. 누구나 볼 수 있는 사이트라 카드 매출액은 보여 주지 않습니다.</td>
   </tr>
   <tr>
     <th width="100" nowrap>3. 검증</th>
@@ -70,7 +84,9 @@
   </tr>
 </table>
 
-예측 모델은 Ridge · LightGBM · 소형 MLP · TFT를 같은 조건에서 비교해 고릅니다.
+예측 모델은 Ridge를 고쳐 만든 Adaptive Ridge입니다. 가짜 축제에서 처음 쓰던 Ridge와 공개된 시계열 AI 모델 Chronos보다 오차가 작았습니다. 비교 결과는 [서비스의 모델 비교 화면](https://yugiohfe.vercel.app/models)과 [YuGiOhAI](https://github.com/YuGiOh-iM/YuGiOhAI#모델과-실험)에 있습니다.
+
+다녀온 사람들의 후기 892건도 읽어 좋았던 점과 아쉬웠던 점을 셉니다. 매출 계산에는 쓰지 않습니다.
 
 <details>
 <summary><b>데이터 흐름 보기</b></summary>
@@ -82,6 +98,8 @@ flowchart LR
     C[축제 일정 · 행정동 경계] --> D
     D --> E[가짜 축제일로 검증]
     E --> F[결과 JSON]
+    R[다녀온 후기] --> K[후기 키워드 집계]
+    K --> F
     F --> G[API]
     G --> H[축제 트리 · 예산 검토 · 축제 기획 화면]
 ```
@@ -93,8 +111,8 @@ flowchart LR
 <table>
   <tr>
     <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhAI">YuGiOhAI</a></b><br>데이터 집계 · 매출 예측 · 검증 · 결과 JSON</td>
-    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhBE">YuGiOhBE</a></b><br>결과 저장, 목록 · 상세 · 지도 API</td>
-    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhFE">YuGiOhFE</a></b><br>축제 트리(3D) · 예산 검토 · 축제 기획 화면</td>
+    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhBE">YuGiOhBE</a></b><br>결과 저장, 축제 목록 · 상세 · 모델 비교 API</td>
+    <td align="center" valign="top" width="33%"><b><a href="https://github.com/YuGiOh-iM/YuGiOhFE">YuGiOhFE</a></b><br>축제 트리(3D) · 예산 검토 · 시의회 예상 질문 · 축제 기획 화면</td>
   </tr>
 </table>
 
